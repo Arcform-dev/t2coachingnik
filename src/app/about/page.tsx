@@ -121,14 +121,13 @@ export default function AboutPage() {
           <div className="grid lg:grid-cols-[45%_55%] gap-16 items-start">
             {/* Photo + race resume */}
             <div className="scroll-animate">
-              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-gradient-to-br from-brand-dark to-midnight max-w-sm mx-auto lg:mx-0">
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/15">
-                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-                    <circle cx="28" cy="21" r="10" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M8 49c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                  <span className="text-xs font-body">wendy-race.jpg</span>
-                </div>
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] max-w-sm mx-auto lg:mx-0">
+                <img
+                  src="/images/training.png"
+                  alt="Coach Wendy Mader stretching with athletes before a training session"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
               </div>
 
               {/* Race resume */}

@@ -324,14 +324,13 @@ export default function HomePage() {
         <div className="container-xl">
           <div className="grid lg:grid-cols-[52%_48%] gap-16 items-center">
             <div className="scroll-animate relative">
-              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] bg-gradient-to-br from-brand-dark to-midnight max-w-md mx-auto lg:mx-0">
-                <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 text-white/15">
-                  <svg width="56" height="56" viewBox="0 0 56 56" fill="none" aria-hidden="true">
-                    <circle cx="28" cy="21" r="10" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M8 49c0-11.046 8.954-20 20-20s20 8.954 20 20" stroke="currentColor" strokeWidth="1.5" />
-                  </svg>
-                  <span className="text-xs font-body">wendy-mader.jpg</span>
-                </div>
+              <div className="relative rounded-3xl overflow-hidden aspect-[4/5] max-w-md mx-auto lg:mx-0">
+                <img
+                  src="/images/training.png"
+                  alt="Coach Wendy Mader stretching with athletes before a training session"
+                  className="absolute inset-0 w-full h-full object-cover"
+                  loading="lazy"
+                />
                 <div className="absolute bottom-5 left-5 right-5">
                   <div className="bg-white/95 backdrop-blur-sm rounded-2xl p-4 flex items-center gap-3 shadow-card">
                     <div className="w-10 h-10 rounded-xl bg-brand-primary flex items-center justify-center flex-shrink-0">
@@ -569,6 +568,57 @@ export default function HomePage() {
                 </div>
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* GALLERY PREVIEW */}
+      <section className="section-padding bg-chalk">
+        <div className="container-xl">
+          <div className="flex flex-col md:flex-row items-end justify-between gap-6 mb-10 scroll-animate">
+            <div>
+              <span className="section-label">Photo Library</span>
+              <h2 className="section-title mt-3">A glimpse into our<br />athletes' journey.</h2>
+            </div>
+            <Link href="/gallery" className="btn-secondary flex-shrink-0">
+              View Full Gallery
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </Link>
+          </div>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 scroll-animate">
+            {[
+              { src: '/images/gallery01.jpg', alt: 'Athletes running together' },
+              { src: '/images/gallery03.jpg', alt: 'Open water swimmers in wetsuits' },
+              { src: '/images/gallery06.jpg', alt: 'Triathlete racing on a time-trial bike' },
+              { src: '/images/gallery05.jpg', alt: 'Cyclists high-fiving after a ride' },
+            ].map((img) => (
+              <Link key={img.src} href="/gallery" className="relative rounded-2xl overflow-hidden aspect-square group">
+                <img
+                  src={img.src}
+                  alt={img.alt}
+                  loading="lazy"
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                />
+                <div className="absolute inset-0 bg-midnight/0 group-hover:bg-midnight/20 transition-colors duration-300" />
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* LOGOS STRIP */}
+      <section className="border-t border-rule py-10 bg-white">
+        <div className="container-xl">
+          <p className="text-center text-slate-text/50 text-xs uppercase tracking-widest mb-6">As Featured In</p>
+          <div className="flex items-center justify-center">
+            <img
+              src="/images/client-logos.jpg"
+              alt="Featured in Ironman, Wall Street Journal, TrainingPeaks, and Endurance Hour"
+              className="max-h-10 w-auto opacity-60"
+              loading="lazy"
+            />
           </div>
         </div>
       </section>

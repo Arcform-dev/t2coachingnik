@@ -6,6 +6,15 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 type Category = 'all' | 'training' | 'nutrition' | 'race-strategy' | 'recovery' | 'gear'
 
+const categoryImages: Record<Category, string> = {
+  all: '/images/gallery01.jpg',
+  training: '/images/gallery01.jpg',
+  nutrition: '/images/gallery02.jpg',
+  'race-strategy': '/images/gallery06.jpg',
+  recovery: '/images/gallery05.jpg',
+  gear: '/images/gallery03.jpg',
+}
+
 const posts = [
   { slug: 'triathlon-training-plan-busy-schedule', title: 'How to Build a Triathlon Training Plan Around a Busy Schedule', excerpt: "Most triathlon training plans assume you have 15+ hours a week. Most athletes don't. Here's how to train effectively in 8–10 hours without sacrificing race-day performance.", category: 'training' as Category, categoryLabel: 'Training', readTime: '7 min read', date: 'May 12, 2026', featured: true },
   { slug: 't2-transition-tips', title: 'T2 Transition Tips: How to Not Lose Your Race Between Bike and Run', excerpt: 'T2 is called the "fourth discipline" for a reason. Most age groupers lose 3–5 minutes in transition that they spent months training to gain on the course.', category: 'race-strategy' as Category, categoryLabel: 'Race Strategy', readTime: '5 min read', date: 'May 5, 2026', featured: false },
@@ -79,13 +88,12 @@ export default function BlogPage() {
               >
                 {/* Image */}
                 <div className="aspect-[4/3] lg:aspect-auto bg-gradient-to-br from-brand-dark to-midnight relative flex items-center justify-center min-h-[280px]">
-                  <div className="text-white/15 text-center">
-                    <svg width="48" height="48" viewBox="0 0 48 48" fill="none" className="mx-auto mb-3" aria-hidden="true">
-                      <rect x="4" y="8" width="40" height="32" rx="4" stroke="currentColor" strokeWidth="1.5" />
-                      <path d="M4 32l10-10 8 8 8-12 14 14" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                    <p className="text-xs">blog-hero.jpg</p>
-                  </div>
+                  <img
+                    src="/images/gallery08.jpg"
+                    alt="Runner training on an open road"
+                    className="absolute inset-0 w-full h-full object-cover"
+                    loading="lazy"
+                  />
                   <div className="absolute top-5 left-5">
                     <span className="bg-white/95 text-brand-primary text-[10px] font-bold uppercase tracking-[0.14em] px-4 py-2 rounded-full">
                       Featured
@@ -141,11 +149,13 @@ export default function BlogPage() {
                 href={`/blog/${post.slug}`}
                 className="card flex flex-col overflow-hidden group"
               >
-                <div className="aspect-video bg-gradient-to-br from-brand-mist to-brand-light relative flex items-center justify-center">
-                  <svg width="28" height="28" viewBox="0 0 32 32" fill="none" className="text-brand-primary/25" aria-hidden="true">
-                    <rect x="2" y="5" width="28" height="22" rx="3" stroke="currentColor" strokeWidth="1.5" />
-                    <path d="M2 22l8-7 6 6 6-9 10 10" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-                  </svg>
+                <div className="aspect-video relative overflow-hidden">
+                  <img
+                    src={categoryImages[post.category]}
+                    alt=""
+                    loading="lazy"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
+                  />
                 </div>
 
                 <div className="p-6 flex flex-col flex-1">

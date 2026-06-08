@@ -15,8 +15,8 @@ const footerNav = [
     links: [
       { label: 'About Wendy', href: '/about' },
       { label: 'Athlete Results', href: '/results' },
+      { label: 'Gallery', href: '/gallery' },
       { label: 'Blog', href: '/blog' },
-      { label: 'Book a Call', href: '/book' },
     ],
   },
   {

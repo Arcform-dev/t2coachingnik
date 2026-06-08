@@ -100,8 +100,13 @@ export default function BookPage() {
               {/* Coach card */}
               <div className="scroll-animate card p-6">
                 <div className="flex gap-4 items-start mb-5">
-                  <div className="w-14 h-14 rounded-2xl bg-brand-primary/10 border border-brand-light flex items-center justify-center flex-shrink-0">
-                    <span className="text-brand-primary font-display font-bold text-xl">WM</span>
+                  <div className="w-14 h-14 rounded-2xl overflow-hidden flex-shrink-0">
+                    <img
+                      src="/images/consultation.png"
+                      alt="Coach Wendy reviewing a training plan with athletes"
+                      className="w-full h-full object-cover"
+                      loading="lazy"
+                    />
                   </div>
                   <div>
                     <h3 className="font-heading font-bold text-midnight text-lg leading-none">Wendy Mader</h3>
