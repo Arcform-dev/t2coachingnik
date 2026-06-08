@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    @apply font-body text-midnight bg-white;
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  /* ─── Buttons ─────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2.5 bg-brand-primary text-white px-7 py-3.5
+           rounded-full text-sm font-semibold tracking-wide hover:bg-brand-dark
+           active:scale-[0.98] transition-all duration-200 shadow-cta;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2.5 border border-brand-primary/50 text-brand-primary
+           px-7 py-3.5 rounded-full text-sm font-semibold tracking-wide
+           hover:bg-brand-primary hover:text-white hover:border-brand-primary
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2.5 bg-white text-midnight px-7 py-3.5 rounded-full
+           text-sm font-semibold tracking-wide hover:bg-brand-light
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  .btn-outline-white {
+    @apply inline-flex items-center gap-2.5 border border-white/30 text-white px-7 py-3.5
+           rounded-full text-sm font-semibold tracking-wide hover:border-white/70 hover:bg-white/10
+           active:scale-[0.98] transition-all duration-200;
+  }
+
+  /* ─── Typography ──────────────────────────────────────── */
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-brand-primary font-semibold text-xs
+           uppercase tracking-[0.14em];
+  }
+
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-widest text-brand-primary;
+  }
+
+  .section-title {
+    @apply font-display font-bold text-midnight;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+
+  .section-title-white {
+    @apply font-display font-bold text-white;
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
+    line-height: 1.0;
+    letter-spacing: -0.025em;
+  }
+
+  .section-subtitle {
+    @apply text-slate-text leading-relaxed;
+    font-size: 1.0625rem;
+  }
+
+  /* ─── Layout ──────────────────────────────────────────── */
+  .container-xl {
+    @apply max-w-7xl mx-auto px-6 md:px-10;
+  }
+
+  .section-padding {
+    @apply py-24 md:py-32;
+  }
+
+  .section-padding-sm {
+    @apply py-16 md:py-20;
+  }
+
+  /* ─── Cards ───────────────────────────────────────────── */
+  .card {
+    @apply bg-white rounded-2xl border border-[#E2EBF0] transition-all duration-300
+           hover:border-brand-primary/40 hover:shadow-card;
+  }
+
+  .card-dark {
+    @apply bg-midnight rounded-2xl border border-white/10;
+  }
+
+  /* ─── Stat number ─────────────────────────────────────── */
+  .stat-number {
+    @apply font-display font-bold text-brand-primary leading-none;
+    font-size: clamp(2.75rem, 5.5vw, 4.25rem);
+    letter-spacing: -0.025em;
+  }
+
+  /* ─── Distance badge ──────────────────────────────────── */
+  .distance-badge {
+    @apply text-xs font-semibold uppercase tracking-widest px-3 py-1 rounded-full;
+  }
+}
+
+/* ─── Scroll animations ───────────────────────────────── */
+.scroll-animate {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.75s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.scroll-animate.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-animate-delay-1 { transition-delay: 0.08s; }
+.scroll-animate-delay-2 { transition-delay: 0.16s; }
+.scroll-animate-delay-3 { transition-delay: 0.24s; }
+.scroll-animate-delay-4 { transition-delay: 0.32s; }
+
+/* ─── Hero gradient ───────────────────────────────────── */
+.hero-gradient {
+  background:
+    radial-gradient(ellipse 100% 60% at 20% 100%, rgba(59,158,204,0.13) 0%, transparent 55%),
+    radial-gradient(ellipse 70% 70% at 85% 0%, rgba(26,107,153,0.18) 0%, transparent 55%),
+    #0F1C2E;
+}
+
+/* ─── Stat number style (legacy compat) ───────────────── */
+.stat-number {
+  font-family: var(--font-barlow-condensed), sans-serif;
+  font-weight: 700;
+  color: #3B9ECC;
+  line-height: 1;
+  font-size: clamp(2.75rem, 5.5vw, 4.25rem);
+  letter-spacing: -0.025em;
+}
+
+/* ─── Triathlon distance badge ────────────────────────── */
+.distance-badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  padding: 0.2rem 0.75rem;
+  border-radius: 9999px;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────── */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #F7F9FB; }
+::-webkit-scrollbar-thumb { background: #3B9ECC; border-radius: 99px; }
+
+/* ─── Focus ring ──────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid #3B9ECC;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ─── Keyframes ───────────────────────────────────────── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to   { background-position: 200% 0; }
+}
