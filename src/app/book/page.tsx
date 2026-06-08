@@ -1,25 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
 import Link from 'next/link'
-
-function useScrollAnimation() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
-            observer.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.08 }
-    )
-    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 const callExpectations = [
   {
@@ -100,9 +82,9 @@ export default function BookPage() {
               {/* What to expect */}
               <div>
                 <span className="section-label scroll-animate">What to Expect</span>
-                <div className="flex flex-col gap-0 mt-6 border-t border-[#E2EBF0]">
-                  {callExpectations.map((item, i) => (
-                    <div key={item.label} className={`scroll-animate scroll-animate-delay-${i + 1} flex gap-5 py-6 border-b border-[#E2EBF0] group`}>
+                <div className="flex flex-col gap-0 mt-6 border-t border-rule scroll-animate">
+                  {callExpectations.map((item) => (
+                    <div key={item.label} className="flex gap-5 py-6 border-b border-rule group">
                       <div className="w-10 h-10 rounded-xl bg-brand-mist border border-brand-light flex items-center justify-center flex-shrink-0 mt-0.5">
                         {item.icon}
                       </div>
@@ -129,7 +111,7 @@ export default function BookPage() {
                     </p>
                   </div>
                 </div>
-                <div className="flex flex-wrap gap-2 pt-4 border-t border-[#E2EBF0]">
+                <div className="flex flex-wrap gap-2 pt-4 border-t border-rule">
                   {['Ironman Certified', 'M.S. Wellness Mgmt', 'ACE Certified'].map((tag) => (
                     <span key={tag} className="text-[11px] font-semibold uppercase tracking-wide text-brand-primary bg-brand-mist border border-brand-light px-3 py-1.5 rounded-full">
                       {tag}
@@ -154,9 +136,9 @@ export default function BookPage() {
 
             {/* Calendar embed */}
             <div className="lg:col-span-3 scroll-animate scroll-animate-delay-1">
-              <div className="bg-white rounded-2xl border border-[#E2EBF0] overflow-hidden shadow-card">
+              <div className="bg-white rounded-2xl border border-rule overflow-hidden shadow-card">
                 {/* Header */}
-                <div className="px-8 py-6 border-b border-[#E2EBF0] bg-chalk">
+                <div className="px-8 py-6 border-b border-rule bg-chalk">
                   <h2 className="font-display font-bold text-midnight text-xl" style={{ letterSpacing: '-0.025em' }}>
                     Book Your Free 30-Minute Call
                   </h2>
@@ -224,15 +206,15 @@ export default function BookPage() {
       </section>
 
       {/* Reassurance strip */}
-      <section className="border-t border-[#E2EBF0] py-14 bg-white">
+      <section className="border-t border-rule py-14 bg-white">
         <div className="container-xl">
           <div className="grid sm:grid-cols-3 gap-8 md:gap-16">
             {[
               { label: 'Zero commitment', body: 'The call is just a conversation. You decide afterward.' },
               { label: 'Fast turnaround', body: 'Custom plans delivered within 5 days of your first call.' },
               { label: '25 years of expertise', body: "You're talking to Wendy — not a junior coach or sales rep." },
-            ].map((item, i) => (
-              <div key={item.label} className={`scroll-animate scroll-animate-delay-${i + 1} text-center`}>
+            ].map((item) => (
+              <div key={item.label} className="text-center">
                 <div className="w-1 h-6 bg-brand-primary rounded-full mx-auto mb-5" aria-hidden="true" />
                 <h3 className="font-heading font-bold text-midnight text-base mb-1.5">{item.label}</h3>
                 <p className="text-slate-text text-sm leading-relaxed">{item.body}</p>

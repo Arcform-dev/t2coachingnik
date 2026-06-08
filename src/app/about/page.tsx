@@ -1,25 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
 import Link from 'next/link'
-
-function useScrollAnimation() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
-            observer.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -50px 0px' }
-    )
-    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 const credentials = [
   {
@@ -172,7 +154,7 @@ export default function AboutPage() {
                 Why I Started T2 Coaching
               </h2>
 
-              <div className="space-y-5 text-slate-text leading-relaxed scroll-animate scroll-animate-delay-2">
+              <div className="space-y-5 text-slate-text leading-relaxed">
                 <p>
                   I grew up as a competitive swimmer in Colorado — the kind of athlete who thrives in structured,
                   demanding environments. When a relay partner dropped out of a local triathlon in the early 90s,
@@ -201,14 +183,14 @@ export default function AboutPage() {
                 </p>
               </div>
 
-              <blockquote className="border-l-2 border-brand-primary pl-7 my-10 scroll-animate scroll-animate-delay-3">
+              <blockquote className="border-l-2 border-brand-primary pl-7 my-10">
                 <p className="font-display font-bold text-midnight text-2xl leading-tight" style={{ letterSpacing: '-0.02em' }}>
                   "I don't coach athletes to finish races. I coach them to become the athlete they know they can be."
                 </p>
                 <footer className="text-slate-text text-sm mt-3">— Wendy Mader</footer>
               </blockquote>
 
-              <Link href="/book" className="btn-primary scroll-animate scroll-animate-delay-4">
+              <Link href="/book" className="btn-primary">
                 Work with Wendy
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -227,9 +209,9 @@ export default function AboutPage() {
               <span className="section-label">Qualifications</span>
               <h2 className="section-title mt-3">The credentials<br />behind the coaching</h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {credentials.map((cred, i) => (
-                <div key={cred.label} className={`scroll-animate scroll-animate-delay-${i + 1} card p-6 flex items-start gap-4`}>
+            <div className="grid sm:grid-cols-2 gap-4 scroll-animate">
+              {credentials.map((cred) => (
+                <div key={cred.label} className="card p-6 flex items-start gap-4">
                   <div className="w-11 h-11 rounded-xl bg-brand-mist flex items-center justify-center flex-shrink-0">
                     {cred.icon}
                   </div>
@@ -252,11 +234,11 @@ export default function AboutPage() {
             <h2 className="section-title mt-3">Three principles.<br />Zero compromise.</h2>
           </div>
 
-          <div className="max-w-3xl mx-auto border-t border-[#E2EBF0]">
-            {pillars.map((pillar, i) => (
+          <div className="max-w-3xl mx-auto border-t border-rule scroll-animate">
+            {pillars.map((pillar) => (
               <div
                 key={pillar.num}
-                className={`scroll-animate scroll-animate-delay-${i + 1} flex gap-8 py-10 border-b border-[#E2EBF0] group`}
+                className="flex gap-8 py-10 border-b border-rule group"
               >
                 <span
                   className="font-display font-bold text-brand-primary leading-none flex-shrink-0 w-12 pt-1"
@@ -290,11 +272,11 @@ export default function AboutPage() {
 
             <div className="relative">
               <div className="absolute left-[52px] top-0 bottom-0 w-px bg-white/10" aria-hidden="true" />
-              <div className="flex flex-col">
-                {timeline.map((item, i) => (
+              <div className="flex flex-col scroll-animate">
+                {timeline.map((item) => (
                   <div
                     key={item.year}
-                    className={`scroll-animate scroll-animate-delay-${Math.min(i + 1, 4)} flex gap-5 items-start pb-8`}
+                    className="flex gap-5 items-start pb-8"
                   >
                     <div className="flex-shrink-0 w-12 text-right pt-0.5">
                       <span className="font-heading font-bold text-brand-primary text-xs uppercase tracking-wide">{item.year}</span>

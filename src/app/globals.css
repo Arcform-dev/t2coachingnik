@@ -91,7 +91,7 @@
 
   /* ─── Cards ───────────────────────────────────────────── */
   .card {
-    @apply bg-white rounded-2xl border border-[#E2EBF0] transition-all duration-300
+    @apply bg-white rounded-2xl border border-rule transition-all duration-300
            hover:border-brand-primary/40 hover:shadow-card;
   }
 
@@ -169,6 +169,21 @@
   outline: 2px solid #3B9ECC;
   outline-offset: 3px;
   border-radius: 6px;
+}
+
+/* ─── Reduced motion ─────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .scroll-animate {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .scroll-animate-delay-1,
+  .scroll-animate-delay-2,
+  .scroll-animate-delay-3,
+  .scroll-animate-delay-4 {
+    transition-delay: 0s;
+  }
 }
 
 /* ─── Keyframes ───────────────────────────────────────── */

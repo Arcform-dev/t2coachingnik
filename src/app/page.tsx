@@ -1,25 +1,7 @@
 'use client'
 
-import { useEffect } from 'react'
 import Link from 'next/link'
-
-function useScrollAnimation() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible')
-            observer.unobserve(entry.target)
-          }
-        })
-      },
-      { threshold: 0.1, rootMargin: '0px 0px -50px 0px' }
-    )
-    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 const heroStats = [
   { value: '25+', label: 'Years Coaching' },
@@ -254,11 +236,11 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="border-t border-[#E2EBF0]">
-            {problems.map((item, i) => (
+          <div className="border-t border-rule scroll-animate">
+            {problems.map((item) => (
               <div
                 key={item.num}
-                className={`scroll-animate scroll-animate-delay-${i + 1} grid md:grid-cols-[72px_1fr] gap-6 md:gap-10 items-start py-10 border-b border-[#E2EBF0]`}
+                className="grid md:grid-cols-[72px_1fr] gap-6 md:gap-10 items-start py-10 border-b border-rule"
               >
                 <span
                   className="font-display font-bold text-brand-primary/20 leading-none hidden md:block"
@@ -311,11 +293,11 @@ export default function HomePage() {
               </Link>
             </div>
 
-            <div className="flex flex-col gap-0 border-t border-[#E2EBF0]">
-              {differentiators.map((item, i) => (
+            <div className="flex flex-col gap-0 border-t border-rule scroll-animate scroll-animate-delay-1">
+              {differentiators.map((item) => (
                 <div
                   key={item.num}
-                  className={`scroll-animate scroll-animate-delay-${i + 1} flex gap-6 py-8 border-b border-[#E2EBF0] group`}
+                  className="flex gap-6 py-8 border-b border-rule group"
                 >
                   <span
                     className="font-display font-bold text-brand-primary leading-none flex-shrink-0 w-10 pt-1"
@@ -375,24 +357,24 @@ export default function HomePage() {
               <h2 className="section-title mt-3 mb-7 scroll-animate scroll-animate-delay-1">
                 Coached by someone who's been on the start line.
               </h2>
-              <p className="text-slate-text leading-relaxed mb-5 scroll-animate scroll-animate-delay-2">
+              <p className="text-slate-text leading-relaxed mb-5">
                 Wendy Mader is a D1 collegiate swimmer turned 21-time Ironman finisher. She's stood on the Kona start
                 line 10 times and won the 2008 Amateur title. She's also overtraining herself to the point where she
                 could barely walk — and that experience is exactly why she started T2 Coaching 25 years ago.
               </p>
-              <p className="text-slate-text leading-relaxed mb-8 scroll-animate scroll-animate-delay-3">
+              <p className="text-slate-text leading-relaxed mb-8">
                 Her coaching philosophy is simple: train smart, race prepared, and build a life around the sport — not
                 the other way around. With a Master's in Wellness Management and 520+ athletes coached, she brings
                 both the science and the experience.
               </p>
-              <div className="flex flex-wrap gap-2 mb-8 scroll-animate scroll-animate-delay-4">
+              <div className="flex flex-wrap gap-2 mb-8">
                 {['21× Ironman Finisher', 'Ironman Certified', 'M.S. Wellness Mgmt', '25 Yrs Coaching'].map((tag) => (
                   <span key={tag} className="text-[11px] font-semibold uppercase tracking-wide text-brand-primary bg-brand-mist border border-brand-light px-4 py-1.5 rounded-full">
                     {tag}
                   </span>
                 ))}
               </div>
-              <Link href="/about" className="btn-secondary scroll-animate scroll-animate-delay-4">
+              <Link href="/about" className="btn-secondary">
                 Wendy's Full Story
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
                   <path d="M2.5 7h9M8 3.5l3.5 3.5L8 10.5" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
@@ -406,14 +388,14 @@ export default function HomePage() {
       {/* STATS */}
       <section className="bg-midnight py-16 md:py-20">
         <div className="container-xl">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/8 rounded-2xl overflow-hidden">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/8 rounded-2xl overflow-hidden scroll-animate">
             {[
               { value: '25+', label: 'Years of Coaching Experience' },
               { value: '520+', label: 'Triathletes Coached' },
               { value: '10×', label: 'Kona World Championship' },
               { value: '100%', label: 'Personalized Training Plans' },
-            ].map((stat, i) => (
-              <div key={stat.label} className={`scroll-animate scroll-animate-delay-${i + 1} bg-midnight flex flex-col items-center justify-center px-8 py-12 text-center`}>
+            ].map((stat) => (
+              <div key={stat.label} className="bg-midnight flex flex-col items-center justify-center px-8 py-12 text-center">
                 <span className="font-display font-bold text-brand-primary leading-none mb-3" style={{ fontSize: 'clamp(2.75rem, 5vw, 4rem)', letterSpacing: '-0.035em' }}>
                   {stat.value}
                 </span>
@@ -440,20 +422,41 @@ export default function HomePage() {
             </Link>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-6">
-            {testimonials.map((t, i) => (
-              <div key={t.name} className={`scroll-animate scroll-animate-delay-${i + 1} card p-8 flex flex-col`}>
-                <div className="flex items-center gap-1 mb-4" aria-label="5 stars">
+          {/* Featured pull-quote */}
+          <div className="scroll-animate mb-10">
+            <div className="relative bg-midnight rounded-2xl p-10 md:p-14 lg:p-16">
+              <div className="absolute top-8 left-10 md:left-14 lg:left-16 font-display font-bold text-brand-primary/20 leading-none select-none" style={{ fontSize: 'clamp(5rem, 10vw, 8rem)' }} aria-hidden="true">"</div>
+              <div className="relative z-10 grid lg:grid-cols-[1fr_auto] gap-10 items-end">
+                <blockquote className="text-white/85 text-xl md:text-2xl leading-relaxed font-heading font-medium pt-12 lg:pt-8" style={{ letterSpacing: '-0.01em' }}>
+                  {testimonials[0].quote}
+                </blockquote>
+                <div className="flex items-center gap-4 flex-shrink-0 lg:pb-1">
+                  <div className="w-12 h-12 rounded-full bg-brand-primary/15 border border-brand-primary/30 flex items-center justify-center">
+                    <span className="text-brand-primary font-display font-bold text-sm">{testimonials[0].initials}</span>
+                  </div>
+                  <div>
+                    <p className="font-heading font-bold text-white text-base">{testimonials[0].name}</p>
+                    <span className="text-brand-primary text-sm font-semibold">{testimonials[0].badge}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* Supporting quotes — asymmetric 2-col */}
+          <div className="scroll-animate grid md:grid-cols-[55%_45%] gap-5">
+            {testimonials.slice(1).map((t) => (
+              <div key={t.name} className="border-l-2 border-brand-primary/30 pl-7 py-4">
+                <div className="flex items-center gap-1 mb-3" aria-label="5 stars">
                   {[...Array(5)].map((_, j) => (
-                    <svg key={j} width="14" height="14" viewBox="0 0 14 14" fill="#E8A020" aria-hidden="true">
+                    <svg key={j} width="12" height="12" viewBox="0 0 14 14" fill="#E8A020" aria-hidden="true">
                       <path d="M7 1l1.65 3.35 3.7.54-2.68 2.6.63 3.7L7 9.35l-3.3 1.74.63-3.7L1.65 4.89l3.7-.54L7 1z" />
                     </svg>
                   ))}
                 </div>
-                <div className="font-display font-bold text-brand-primary/15 leading-none mb-1 select-none" style={{ fontSize: '4rem', lineHeight: '1', fontFamily: 'Georgia, serif' }} aria-hidden="true">"</div>
-                <blockquote className="text-slate-text leading-relaxed flex-1 mb-8 text-[15px] -mt-5">{t.quote}</blockquote>
-                <div className="flex items-center gap-3 pt-5 border-t border-[#E2EBF0]">
-                  <div className="w-9 h-9 rounded-full bg-brand-primary/10 border border-brand-light flex items-center justify-center flex-shrink-0">
+                <blockquote className="text-slate-text leading-relaxed mb-5">{t.quote}</blockquote>
+                <div className="flex items-center gap-3">
+                  <div className="w-8 h-8 rounded-full bg-brand-primary/10 border border-brand-light flex items-center justify-center flex-shrink-0">
                     <span className="text-brand-primary font-heading font-bold text-xs">{t.initials}</span>
                   </div>
                   <div>
@@ -478,14 +481,14 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-5 items-start">
-            {programs.map((program, i) => (
+          <div className="grid md:grid-cols-3 gap-5 items-start scroll-animate">
+            {programs.map((program) => (
               <div
                 key={program.id}
-                className={`scroll-animate scroll-animate-delay-${i + 1} flex flex-col rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
+                className={`flex flex-col rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
                   program.featured
                     ? 'border-brand-primary bg-midnight shadow-cta-lg'
-                    : 'border-[#E2EBF0] bg-white hover:border-brand-primary/40 hover:shadow-card'
+                    : 'border-rule bg-white hover:border-brand-primary/40 hover:shadow-card'
                 }`}
               >
                 {program.featured ? (
@@ -505,7 +508,7 @@ export default function HomePage() {
                     </h3>
                     <p className="text-brand-primary text-sm font-semibold">{program.tagline}</p>
                   </div>
-                  <p className={`text-sm leading-relaxed mb-6 pb-6 border-b ${program.featured ? 'text-white/60 border-white/10' : 'text-slate-text border-[#E2EBF0]'}`}>
+                  <p className={`text-sm leading-relaxed mb-6 pb-6 border-b ${program.featured ? 'text-white/60 border-white/10' : 'text-slate-text border-rule'}`}>
                     {program.description}
                   </p>
                   <ul className="flex flex-col gap-3 flex-1 mb-8">
@@ -516,7 +519,7 @@ export default function HomePage() {
                       </li>
                     ))}
                   </ul>
-                  <div className={`border-t pt-6 ${program.featured ? 'border-white/10' : 'border-[#E2EBF0]'}`}>
+                  <div className={`border-t pt-6 ${program.featured ? 'border-white/10' : 'border-rule'}`}>
                     <p className={`font-display font-bold leading-none mb-1 ${program.featured ? 'text-white' : 'text-midnight'}`} style={{ fontSize: '1.75rem', letterSpacing: '-0.03em' }}>
                       {program.price}
                     </p>
@@ -553,9 +556,9 @@ export default function HomePage() {
                 </svg>
               </Link>
             </div>
-            <div className="flex flex-col gap-0 border-t border-[#E2EBF0]">
-              {steps.map((step, i) => (
-                <div key={step.num} className={`scroll-animate scroll-animate-delay-${i + 1} flex gap-6 py-7 border-b border-[#E2EBF0] group`}>
+            <div className="flex flex-col gap-0 border-t border-rule scroll-animate scroll-animate-delay-1">
+              {steps.map((step) => (
+                <div key={step.num} className="flex gap-6 py-7 border-b border-rule group">
                   <span className="font-display font-bold text-brand-primary leading-none flex-shrink-0 w-8 pt-0.5" style={{ fontSize: '1.5rem', letterSpacing: '-0.03em', opacity: 0.4 }} aria-hidden="true">
                     {step.num}
                   </span>

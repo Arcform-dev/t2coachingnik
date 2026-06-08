@@ -1,25 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-
-function useScrollAnimation() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
-            observer.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -50px 0px' }
-    )
-    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 const programs = [
   {
@@ -158,25 +141,33 @@ export default function CoachingPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative pt-36 pb-24 bg-midnight overflow-hidden">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 80% 60% at 0% 100%, rgba(59,158,204,0.1) 0%, transparent 55%), #0F1C2E' }} />
+      <section className="relative pt-36 pb-24 bg-chalk overflow-hidden border-b border-rule">
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-primary" aria-hidden="true" />
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '72px 72px' }} aria-hidden="true" />
         <div className="container-xl relative z-10">
-          <div className="max-w-3xl">
-            <div className="flex items-center gap-3 mb-7 scroll-animate">
-              <span className="block w-8 h-px bg-brand-primary flex-shrink-0" aria-hidden="true" />
-              <span className="text-brand-primary text-xs font-semibold uppercase tracking-[0.14em]">Coaching Programs</span>
+          <div className="grid lg:grid-cols-[1fr_auto] gap-12 items-end">
+            <div className="max-w-3xl">
+              <div className="flex items-center gap-3 mb-7 scroll-animate">
+                <span className="block w-8 h-px bg-brand-primary flex-shrink-0" aria-hidden="true" />
+                <span className="text-brand-primary text-xs font-semibold uppercase tracking-[0.14em]">Coaching Programs</span>
+              </div>
+              <h1
+                className="font-display font-bold text-midnight scroll-animate scroll-animate-delay-1"
+                style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)', lineHeight: '0.88', letterSpacing: '-0.035em' }}
+              >
+                Coaching Built<br /><span className="text-brand-primary">Around You.</span>
+              </h1>
+              <p className="text-slate-text text-xl leading-relaxed mt-8 max-w-xl scroll-animate scroll-animate-delay-2">
+                Every athlete is different. Every plan should be too. Choose the level of coaching that matches where you are — and where you're going.
+              </p>
             </div>
-            <h1
-              className="font-display font-bold text-white scroll-animate scroll-animate-delay-1"
-              style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)', lineHeight: '0.88', letterSpacing: '-0.035em' }}
-            >
-              Coaching Built<br /><span className="text-brand-primary">Around You.</span>
-            </h1>
-            <p className="text-white/60 text-xl leading-relaxed mt-8 max-w-xl scroll-animate scroll-animate-delay-2">
-              Every athlete is different. Every plan should be too. Choose the level of coaching that matches where you are — and where you're going.
-            </p>
+            <div className="hidden lg:flex flex-col gap-3 pb-2 scroll-animate scroll-animate-delay-2">
+              {['Foundation', 'Performance', 'Elite'].map((name) => (
+                <a key={name} href={`#${name.toLowerCase()}`} className="flex items-center gap-3 px-5 py-3 rounded-xl hover:bg-brand-mist transition-colors group">
+                  <span className="w-2 h-2 rounded-full bg-brand-primary/40 group-hover:bg-brand-primary transition-colors" aria-hidden="true" />
+                  <span className="font-heading font-semibold text-midnight text-sm">{name}</span>
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -202,7 +193,7 @@ export default function CoachingPage() {
               </Link>
             </div>
 
-            <div className="scroll-animate scroll-animate-delay-2 overflow-hidden rounded-2xl border border-[#E2EBF0]">
+            <div className="scroll-animate scroll-animate-delay-2 overflow-hidden rounded-2xl border border-rule">
               <table className="w-full text-sm">
                 <thead>
                   <tr className="bg-chalk">
@@ -221,7 +212,7 @@ export default function CoachingPage() {
                     ['Injury-aware planning', true, false],
                     ['Lifestyle integration', true, false],
                   ].map(([feature, t2, app]) => (
-                    <tr key={String(feature)} className="border-t border-[#E2EBF0]">
+                    <tr key={String(feature)} className="border-t border-rule">
                       <td className="py-3.5 px-5 text-slate-text">{feature}</td>
                       <td className="py-3.5 px-5 text-center">
                         <CheckIcon />
@@ -255,15 +246,15 @@ export default function CoachingPage() {
             <h2 className="section-title mt-3">Three levels. One goal.</h2>
           </div>
 
-          <div className="grid lg:grid-cols-3 gap-5 items-start">
-            {programs.map((program, i) => (
+          <div className="grid lg:grid-cols-3 gap-5 items-start scroll-animate">
+            {programs.map((program) => (
               <div
                 key={program.id}
                 id={program.id}
-                className={`scroll-animate scroll-animate-delay-${i + 1} flex flex-col rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
+                className={`flex flex-col rounded-2xl overflow-hidden border-2 transition-all duration-300 ${
                   program.featured
                     ? 'border-brand-primary bg-midnight shadow-cta-lg'
-                    : 'border-[#E2EBF0] bg-white hover:border-brand-primary/40 hover:shadow-card'
+                    : 'border-rule bg-white hover:border-brand-primary/40 hover:shadow-card'
                 }`}
               >
                 {program.featured ? (
@@ -288,7 +279,7 @@ export default function CoachingPage() {
                     <span className={program.featured ? 'text-white/60' : 'text-slate-text'}>{program.who}</span>
                   </div>
 
-                  <p className={`text-sm leading-relaxed mb-6 pb-6 border-b ${program.featured ? 'text-white/60 border-white/10' : 'text-slate-text border-[#E2EBF0]'}`}>
+                  <p className={`text-sm leading-relaxed mb-6 pb-6 border-b ${program.featured ? 'text-white/60 border-white/10' : 'text-slate-text border-rule'}`}>
                     {program.description}
                   </p>
 
@@ -322,7 +313,7 @@ export default function CoachingPage() {
                     </div>
                   )}
 
-                  <div className={`border-t pt-6 mt-auto ${program.featured ? 'border-white/10' : 'border-[#E2EBF0]'}`}>
+                  <div className={`border-t pt-6 mt-auto ${program.featured ? 'border-white/10' : 'border-rule'}`}>
                     <p
                       className={`font-display font-bold leading-none mb-1 ${program.featured ? 'text-white' : 'text-midnight'}`}
                       style={{ fontSize: '2rem', letterSpacing: '-0.03em' }}
@@ -355,15 +346,18 @@ export default function CoachingPage() {
       <section className="section-padding bg-white">
         <div className="container-xl">
           <div className="grid md:grid-cols-[40%_60%] gap-12 items-start">
-            <div>
+            <div className="md:sticky md:top-32">
               <span className="section-label scroll-animate">Across Every Plan</span>
               <h2 className="section-title mt-3 scroll-animate scroll-animate-delay-1">Every T2 athlete<br />gets this.</h2>
             </div>
-            <div className="grid sm:grid-cols-2 gap-4">
-              {included.map((item, i) => (
-                <div key={item.label} className={`scroll-animate scroll-animate-delay-${i + 1} card p-6`}>
-                  <h3 className="font-heading font-bold text-midnight text-base mb-1.5">{item.label}</h3>
-                  <p className="text-slate-text text-sm leading-relaxed">{item.body}</p>
+            <div className="border-t border-rule scroll-animate scroll-animate-delay-1">
+              {included.map((item) => (
+                <div key={item.label} className="flex gap-6 py-6 border-b border-rule">
+                  <div className="w-1 rounded-full bg-brand-primary/40 flex-shrink-0" aria-hidden="true" />
+                  <div>
+                    <h3 className="font-heading font-bold text-midnight text-base mb-1">{item.label}</h3>
+                    <p className="text-slate-text text-sm leading-relaxed">{item.body}</p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -382,9 +376,9 @@ export default function CoachingPage() {
                 Still have questions? Book a free call — Wendy will answer anything.
               </p>
             </div>
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-2 scroll-animate">
               {faqs.map((faq, i) => (
-                <div key={i} className="scroll-animate bg-white rounded-2xl border border-[#E2EBF0] overflow-hidden transition-all duration-200 hover:border-brand-primary/30">
+                <div key={i} className="bg-white rounded-2xl border border-rule overflow-hidden transition-all duration-200 hover:border-brand-primary/30">
                   <button
                     onClick={() => setOpenFaq(openFaq === i ? null : i)}
                     className="w-full flex items-center justify-between p-6 text-left gap-4"
@@ -400,7 +394,7 @@ export default function CoachingPage() {
                     </svg>
                   </button>
                   {openFaq === i && (
-                    <div className="px-6 pb-6 text-slate-text leading-relaxed text-sm border-t border-[#E2EBF0] pt-4">
+                    <div className="px-6 pb-6 text-slate-text leading-relaxed text-sm border-t border-rule pt-4">
                       {faq.a}
                     </div>
                   )}

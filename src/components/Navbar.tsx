@@ -36,7 +36,7 @@ export default function Navbar() {
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           lifted
-            ? 'bg-white/96 backdrop-blur-md border-b border-[#E2EBF0]/80'
+            ? 'bg-white/96 backdrop-blur-md border-b border-rule/80'
             : 'bg-transparent'
         }`}
       >
@@ -163,7 +163,7 @@ export default function Navbar() {
           }`}
         >
           {/* Drawer header */}
-          <div className="px-6 pt-5 pb-4 border-b border-[#E2EBF0] flex items-center justify-between">
+          <div className="px-6 pt-5 pb-4 border-b border-rule flex items-center justify-between">
             <span className="font-display font-bold text-midnight tracking-tight" style={{ fontSize: '1.25rem', letterSpacing: '-0.03em' }}>
               T2 Coaching
             </span>
@@ -207,7 +207,7 @@ export default function Navbar() {
           </nav>
 
           {/* Drawer CTA */}
-          <div className="p-6 border-t border-[#E2EBF0]">
+          <div className="p-6 border-t border-rule">
             <Link
               href="/book"
               onClick={() => setMenuOpen(false)}

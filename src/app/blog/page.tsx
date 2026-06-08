@@ -1,25 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-
-function useScrollAnimation() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
-            observer.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -50px 0px' }
-    )
-    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 type Category = 'all' | 'training' | 'nutrition' | 'race-strategy' | 'recovery' | 'gear'
 
@@ -64,10 +47,8 @@ export default function BlogPage() {
   return (
     <>
       {/* HERO */}
-      <section className="relative pt-36 pb-24 bg-midnight overflow-hidden">
-        <div className="absolute inset-0" style={{ background: 'radial-gradient(ellipse 70% 60% at 80% 0%, rgba(26,107,153,0.18) 0%, transparent 55%), #0F1C2E' }} />
+      <section className="relative pt-36 pb-20 bg-white overflow-hidden border-b border-rule">
         <div className="absolute top-0 left-0 right-0 h-[3px] bg-brand-primary" aria-hidden="true" />
-        <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '72px 72px' }} aria-hidden="true" />
         <div className="container-xl relative z-10">
           <div className="max-w-3xl">
             <div className="flex items-center gap-3 mb-7 scroll-animate">
@@ -75,12 +56,12 @@ export default function BlogPage() {
               <span className="text-brand-primary text-xs font-semibold uppercase tracking-[0.14em]">Training Insights</span>
             </div>
             <h1
-              className="font-display font-bold text-white scroll-animate scroll-animate-delay-1"
-              style={{ fontSize: 'clamp(3rem, 8vw, 6.5rem)', lineHeight: '0.88', letterSpacing: '-0.035em' }}
+              className="font-display font-bold text-midnight scroll-animate scroll-animate-delay-1"
+              style={{ fontSize: 'clamp(3rem, 8vw, 5.5rem)', lineHeight: '0.9', letterSpacing: '-0.035em' }}
             >
               Training Insights<br /><span className="text-brand-primary">from T2 Coaching</span>
             </h1>
-            <p className="text-white/60 text-xl leading-relaxed mt-8 max-w-xl scroll-animate scroll-animate-delay-2">
+            <p className="text-slate-text text-xl leading-relaxed mt-8 max-w-xl scroll-animate scroll-animate-delay-2">
               Practical advice for triathletes who want to train smarter, race better, and stay healthy doing it.
             </p>
           </div>
@@ -94,7 +75,7 @@ export default function BlogPage() {
             <div className="scroll-animate mb-16">
               <Link
                 href={`/blog/${featured.slug}`}
-                className="grid lg:grid-cols-[55%_45%] rounded-2xl border border-[#E2EBF0] overflow-hidden hover:shadow-card transition-all duration-300 group"
+                className="grid lg:grid-cols-[55%_45%] rounded-2xl border border-rule overflow-hidden hover:shadow-card transition-all duration-300 group"
               >
                 {/* Image */}
                 <div className="aspect-[4/3] lg:aspect-auto bg-gradient-to-br from-brand-dark to-midnight relative flex items-center justify-center min-h-[280px]">
@@ -144,7 +125,7 @@ export default function BlogPage() {
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
                   activeCategory === cat.key
                     ? 'bg-midnight text-white'
-                    : 'bg-chalk border border-[#E2EBF0] text-slate-text hover:border-brand-primary/50 hover:text-brand-primary'
+                    : 'bg-chalk border border-rule text-slate-text hover:border-brand-primary/50 hover:text-brand-primary'
                 }`}
               >
                 {cat.label}
@@ -153,12 +134,12 @@ export default function BlogPage() {
           </div>
 
           {/* Post grid */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16">
-            {filtered.map((post, i) => (
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mb-16 scroll-animate">
+            {filtered.map((post) => (
               <Link
                 key={post.slug}
                 href={`/blog/${post.slug}`}
-                className={`scroll-animate scroll-animate-delay-${Math.min(i + 1, 3)} card flex flex-col overflow-hidden group`}
+                className="card flex flex-col overflow-hidden group"
               >
                 <div className="aspect-video bg-gradient-to-br from-brand-mist to-brand-light relative flex items-center justify-center">
                   <svg width="28" height="28" viewBox="0 0 32 32" fill="none" className="text-brand-primary/25" aria-hidden="true">
@@ -175,7 +156,7 @@ export default function BlogPage() {
                     {post.title}
                   </h3>
                   <p className="text-slate-text text-sm leading-relaxed flex-1 mb-4">{post.excerpt}</p>
-                  <div className="flex items-center gap-2.5 pt-4 border-t border-[#E2EBF0]">
+                  <div className="flex items-center gap-2.5 pt-4 border-t border-rule">
                     <div className="w-7 h-7 rounded-full bg-brand-primary/10 border border-brand-light flex items-center justify-center flex-shrink-0">
                       <span className="text-brand-primary font-bold text-[10px]">WM</span>
                     </div>
@@ -214,7 +195,7 @@ export default function BlogPage() {
       </section>
 
       {/* Blog CTA */}
-      <section className="section-padding-sm bg-chalk border-t border-[#E2EBF0]">
+      <section className="section-padding-sm bg-chalk border-t border-rule">
         <div className="container-xl text-center scroll-animate">
           <h3 className="font-display font-bold text-midnight mb-3" style={{ fontSize: 'clamp(1.5rem, 3vw, 2rem)', letterSpacing: '-0.025em' }}>
             Want personalized advice instead of articles?

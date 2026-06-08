@@ -15,6 +15,7 @@ module.exports = {
         chalk: '#F7F9FB',
         accent: '#E8A020',
         endurance: '#2D9E6B',
+        rule: '#E2EBF0',
       },
       fontFamily: {
         display: ['var(--font-barlow-condensed)', 'sans-serif'],

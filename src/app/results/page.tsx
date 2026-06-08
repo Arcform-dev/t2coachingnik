@@ -1,25 +1,8 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Link from 'next/link'
-
-function useScrollAnimation() {
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add('visible')
-            observer.unobserve(e.target)
-          }
-        })
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -50px 0px' }
-    )
-    document.querySelectorAll('.scroll-animate').forEach((el) => observer.observe(el))
-    return () => observer.disconnect()
-  }, [])
-}
+import { useScrollAnimation } from '@/hooks/useScrollAnimation'
 
 type FilterKey = 'all' | 'sprint' | 'olympic' | '70.3' | 'ironman'
 
@@ -128,9 +111,9 @@ export default function ResultsPage() {
             </p>
           </div>
 
-          <div className="flex flex-col gap-6">
-            {caseStudies.map((cs, i) => (
-              <div key={cs.athlete} className={`scroll-animate scroll-animate-delay-${i + 1} grid lg:grid-cols-5 rounded-2xl overflow-hidden border border-[#E2EBF0]`}>
+          <div className="flex flex-col gap-6 scroll-animate">
+            {caseStudies.map((cs) => (
+              <div key={cs.athlete} className="grid lg:grid-cols-5 rounded-2xl overflow-hidden border border-rule">
                 {/* Dark sidebar */}
                 <div className="lg:col-span-2 bg-midnight p-8 flex flex-col justify-between">
                   <div>
@@ -154,7 +137,7 @@ export default function ResultsPage() {
                 </div>
 
                 {/* Details */}
-                <div className="lg:col-span-3 p-8 bg-white border-l border-[#E2EBF0]">
+                <div className="lg:col-span-3 p-8 bg-white border-l border-rule">
                   <div className="flex flex-col gap-7">
                     <div>
                       <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-slate-text/60 mb-2">The Challenge</p>
@@ -192,7 +175,7 @@ export default function ResultsPage() {
                 className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200 ${
                   activeFilter === f.key
                     ? 'bg-midnight text-white'
-                    : 'bg-white border border-[#E2EBF0] text-slate-text hover:border-brand-primary/50 hover:text-brand-primary'
+                    : 'bg-white border border-rule text-slate-text hover:border-brand-primary/50 hover:text-brand-primary'
                 }`}
               >
                 {f.label}
@@ -200,9 +183,9 @@ export default function ResultsPage() {
             ))}
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {filtered.map((t, i) => (
-              <div key={t.name} className={`scroll-animate scroll-animate-delay-${Math.min(i + 1, 4)} card p-7 flex flex-col`}>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 scroll-animate">
+            {filtered.map((t) => (
+              <div key={t.name} className="card p-7 flex flex-col">
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-1" aria-label="5 stars">
                     {[...Array(5)].map((_, j) => (
@@ -219,7 +202,7 @@ export default function ResultsPage() {
                 <div className="font-display font-bold text-brand-primary/15 leading-none mb-1 select-none" style={{ fontSize: '3.5rem', lineHeight: '1', fontFamily: 'Georgia, serif' }} aria-hidden="true">"</div>
                 <blockquote className="text-slate-text leading-relaxed flex-1 mb-6 text-sm -mt-4">{t.quote}</blockquote>
 
-                <div className="flex items-center justify-between pt-4 border-t border-[#E2EBF0]">
+                <div className="flex items-center justify-between pt-4 border-t border-rule">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-full bg-brand-primary/10 border border-brand-light flex items-center justify-center flex-shrink-0">
                       <span className="text-brand-primary font-bold text-xs">{t.initials}</span>
